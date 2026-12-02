@@ -1,0 +1,49 @@
+SET
+TRUNCATE TABLE
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ passed |              check_name              | observed | expected |                                                                note                                                                 
+--------+--------------------------------------+----------+----------+-------------------------------------------------------------------------------------------------------------------------------------
+ t      | customers                            |    99441 |    99441 | Kaggle customers file.
+ t      | delivered_missing_delivery_timestamp |        8 |        8 | Left out of delivery-time and late-delivery measures.
+ t      | delivered_orders_without_items       |        0 |        0 | Product revenue inner-joins items. A delivered order with no items would disappear from that total.
+ t      | delivered_orders_without_payment     |        1 |        1 | Included in product revenue. Absent from the payment mix.
+ t      | delivery_before_purchase             |        0 |        0 | A delivery timestamp before purchase would be dropped from the time split.
+ t      | duplicate_review_ids                 |      789 |      789 | Why order_reviews uses the review_key surrogate.
+ t      | geolocation                          |  1000163 |  1000163 | Kaggle geolocation file. Many points share one zip prefix.
+ t      | geolocation_points_outside_brazil    |       42 |       42 | Left out of the zip-prefix coordinate average. Bounds: latitude -34 to 6, longitude -74 to -34.
+ t      | order_items                          |   112650 |   112650 | Kaggle order items file.
+ t      | order_payments                       |   103886 |   103886 | Kaggle payments file. An order can have several rows.
+ t      | order_reviews                        |    99224 |    99224 | Kaggle reviews file. review_id is not a key; review_key is.
+ t      | orders                               |    99441 |    99441 | Kaggle orders file. One customer_id per order.
+ t      | orders_with_multiple_reviews         |      547 |      547 | Score questions use the latest review on the order, not the average.
+ t      | orders_without_items                 |      775 |      775 | None of these are delivered. Unavailable and canceled orders make up almost all of them.
+ t      | payment_vs_items_mismatch_over_1_brl |      249 |      249 | Item price plus freight versus payment total, gap above 1 BRL. Product revenue uses item price, not payments.
+ t      | product_category_translation         |       71 |       71 | English names for product categories.
+ t      | products                             |    32951 |    32951 | Kaggle products file.
+ t      | products_without_category            |      610 |      610 | Labeled unknown. English name, else Portuguese name, else unknown.
+ t      | products_without_english_translation |       13 |       13 | Kept under the Portuguese category name. Two names have no translation: pc_gamer and portateis_cozinha_e_preparadores_de_alimentos.
+ t      | review_score_out_of_range            |        0 |        0 | Scores must be 1 to 5. The column check enforces the same rule on load.
+ t      | sellers                              |     3095 |     3095 | Kaggle sellers file.
+(21 rows)
+
+DO
